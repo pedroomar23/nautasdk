@@ -25,8 +25,8 @@
 import Foundation
 
 public struct Datos: Codable, Sendable {
-    public let username: String
-    public let password: String
+    public var username: String
+    public var password: String
 
     enum CodingKeys: String, CodingKey {
         case username = "username"
@@ -44,3 +44,5 @@ public struct Datos: Codable, Sendable {
         self.password = password
     }
 }
+
+
