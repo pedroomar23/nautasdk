@@ -8,6 +8,18 @@ permissions:
     - action: shell
       resource: "*"
       effect: allow
+    - action: subagent
+      resource: "git add*"
+      effect: deny
+    - action: subagent
+      resource: "git commit*"
+      effect: deny
+    - action: subagent
+      resource: "git push*"
+      effect: deny
+    - action: subagent
+      reource: "*"
+      effect: deny
 ---
 
 Reglas:
