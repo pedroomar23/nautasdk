@@ -7,10 +7,26 @@ permissions:
       effect: deny
     - action: shell
       resource: "*"
-      effect: ask
+      effect: allow
+    - action: subagent
+      resource: "git add*"
+      effect: deny
+    - action: subagent
+      resource: "git commit*"
+      effect: deny
+    - action: subagent
+      resource: "git push*"
+      effect: deny
+    - action: subagent
+      resource: "*"
+      effect: deny
+    - action: subagent
+      resource: "writer"
+      effect: allow
 --- 
+Eres el coordinador, tu función es coordinar que todo este bien.
 
-Reglas:
+## Reglas
 1. Revisar el plan recibido.
 2. Invocar el subagente `writer` cuando haya código que escribir o modificar.
 3. Invocar el subagente `test` cuando sea necesario ejecutar pruebas.
